@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ms. Chantel’s Classroom Corner</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+{% macro token() %}<input type="hidden" name="token" value="{{ session.token }}">{% endmacro %}
+<nav><a class="brand" href="/">✿ Classroom Corner</a>
+{% if g.user %}<a href="/dashboard">Dashboard</a><form method="post" action="/logout">{{ token() }}<button>Log out</button></form>
+{% else %}<a href="/login">Teacher login →</a>{% endif %}</nav>
+<main>
+{% for message in get_flashed_messages() %}<p class="notice">{{ message }}</p>{% endfor %}
+{% if mode == 'feed' %}
+<header><small>MS. CHANTEL’S NURSERY • CLASS JOURNAL</small>
+<h1>Classroom Corner</h1>Little discoveries from our days together.
+<svg viewBox="0 0 200 164" aria-hidden="true"><circle cx="147" cy="39" r="32" fill="#ffbd42"/><path fill="#d35937" d="M6 81L57 22L108 81Z"/><rect x="15" y="87" width="85" height="69" rx="5" fill="#126d60"/><path fill="#aa94d3" d="M106 156V82H192V156H166V127A17 17 0 0 0 132 127V156Z"/></svg></header>
+<div class="filters"><a class="{{ 'on' if active is none }}" href="/">All posts</a>
+{% for c in categories %}<a class="{{ 'on' if active == c.id }}" href="/category/{{ c.id }}">{{ c.name }}</a>{% endfor %}</div>
+{% for p in posts %}<article>
+<a class="tag" href="/category/{{ p.category }}">{{ p.topic }}</a>
+<h2><a href="/post/{{ p.id }}">{{ p.title }}</a></h2>
+<small>{{ p.writer }} · {{ p.posted[:10] }}</small>
+<div class="body">{{ p.body|safe }}</div><a href="/post/{{ p.id }}">Permalink ↗</a>
+</article>{% else %}<p>No published posts here yet.</p>{% endfor %}
+{% elif mode == 'login' %}
+<form class="panel" method="post">{{ token() }}<h2>Teacher login</h2>
+<label>Username<input name="username" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button>Log in</button></form>
+{% elif mode == 'dashboard' %}
+<small>{{ g.user.name }}</small><h1>My posts</h1><a class="button" href="/dashboard/new">+ New post</a>
+<table><tr><th>Title</th><th>Actions</th></tr>
+{% for p in posts %}<tr><td>{% if p.published %}<a href="/post/{{ p.id }}">{{ p.title }}</a>{% else %}{{ p.title }} · Draft{% endif %}</td>
+<td><a class="button" href="/dashboard/edit/{{ p.id }}">Edit</a>
+{% for action in ['unpublish' if p.published else 'publish','delete'] %}
+<form method="post" action="/dashboard/{{ p.id }}/{{ action }}" {% if action=='delete' %}onsubmit="return confirm('Permanently delete this post?')"{% endif %}>
+{{ token() }}<button class="{{ action }}">{{ action|capitalize }}</button></form>{% endfor %}</td></tr>
+{% else %}<tr><td colspan="2">Write your first post above.</td></tr>{% endfor %}</table>
+{% else %}
+<form class="panel" method="post">{{ token() }}<h2>{{ 'Edit post' if post else 'New post' }}</h2>
+<label>Title<input name="title" maxlength="140" required value="{{ request.form.get('title', post.title) }}"></label>
+<label>Category<select name="topic">{% for c in categories %}<option {% if request.form.get('topic',post.topic) == c.name or (not request.form and post.category==c.id) %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></label>
+<label>Or create a new category<input name="new" maxlength="40" value="{{ request.form.get('new','') }}"></label>
+<label>Post content <small>Use plain text or HTML such as &lt;strong&gt;bold&lt;/strong&gt;.</small>
+<textarea name="body" rows="9" required>{{ request.form.get('body',post.body) }}</textarea></label>
+<button>{{ 'Save changes' if post else 'Publish' }}</button>
+{% if not post %}<button name="draft">Save draft</button>{% endif %} <a href="/dashboard">Cancel</a></form>
+{% endif %}</main></body></html>

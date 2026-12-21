@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{background:#fcfaf4;color:#193f39;font:17px/1.6 system-ui;margin:0 auto 5rem;width:min(92%,900px);overflow-wrap:anywhere}
+nav,.filters{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:25px 0}
+.brand{margin-right:auto;font:bold 23px Georgia}
+a{color:#126558;font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+header,article,.panel{padding:clamp(22px,5vw,46px);border-radius:24px;position:relative}
+header{background:#f8e9c6;padding-right:27%}
+svg{position:absolute;width:22%;right:4%;bottom:14%}
+h1,h2{font: bold clamp(38px,6vw,64px)/1.06 Georgia;margin:14px 0 20px;letter-spacing:-.035em}
+h2{font-size:34px;margin-bottom:6px}
+h2 a{color:inherit}
+small{font:600 13px system-ui;letter-spacing:.04em;color:#50625d}
+article,.panel,table{background:white;border:1px solid #dedfd7;margin:22px 0}
+.body{white-space:pre-line;margin:20px 0;max-width:68ch}
+.tag,.filters a,.notice{padding:6px 14px;background:#dceee5;border-radius:22px;font-size:15px}
+article:nth-of-type(2n) .tag{background:#fce3d9;color:#943919}
+form,.button{display:inline-block}
+button,.button,.filters .on{background:#145e50;color:white;border:0;border-radius:18px;padding:8px 15px;font:600 15px system-ui;cursor:pointer;margin:3px 0}
+button:hover,.button:hover{background:#233f3c}
+.delete{background:#a63a27}
+.panel{display:block;max-width:680px;margin:40px auto}
+input,select,textarea{display:block;width:100%;padding:10px;font:inherit;border:1px solid #899d95;border-radius:8px;margin:5px 0 20px}
+table{width:100%;text-align:left;border-collapse:collapse}
+td,th{padding:14px;border-bottom:1px solid #dedfd7}
+@media(max-width:570px){header{padding-right:18px}svg{display:none}.brand{width:100%}td{padding:7px}}
